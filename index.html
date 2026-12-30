@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chitransh Montessori School</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #10294d;
+}
+.topbar {
+    background: #081a33;
+    color: white;
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+header {
+    background: white;
+    padding: 25px 5%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.logo {
+    width: 85px;
+    height: 85px;
+    background: #10294d;
+    color: #efc45c;
+    border: 3px solid #efc45c;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+h1 {
+    margin: 0;
+    font-size: clamp(23px, 4vw, 38px);
+}
+header p {
+    margin: 8px 0;
+}
+nav {
+    background: #10294d;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+nav a:hover {
+    color: #efc45c;
+}
+.hero {
+    background: linear-gradient(120deg, #081a33, #28578a);
+    color: white;
+    padding: 110px 20px;
+    text-align: center;
+}
+.hero h2 {
+    font-size: clamp(32px, 6vw, 58px);
+    margin: 20px 0;
+}
+.hero p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+.gold {
+    color: #efc45c;
+}
+.btn, button {
+    display: inline-block;
+    background: #efc45c;
+    color: #10294d;
+    padding: 13px 23px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn:hover, button:hover {
+    background: #ffd980;
+}
+section {
+    padding: 60px 6%;
+}
+section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+section p {
+    line-height: 1.8;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+.card {
+    background: white;
+    border-top: 4px solid #efc45c;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px #10294d15;
+    transition: transform 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.card h3 {
+    margin-top: 10px;
+}
+.symbol {
+    font-size: 40px;
+}
+.light {
+    background: white;
+}
+.center {
+    text-align: center;
+}
+.banner {
+    background: #efc45c;
+    color: #10294d;
+    padding: 18px;
+    text-align: center;
+    font-weight: bold;
+}
+.gallery-box {
+    background: #e5eaf2;
+    border-radius: 10px;
+    min-height: 190px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 20px;
+}
+.contact {
+    background: #10294d;
+    color: white;
+}
+footer {
+    background: #081a33;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+@media(max-width:600px) {
+    header {
+        padding: 20px;
+    }
+    .logo {
+        width: 60px;
+        height: 60px;
+        font-size: 18px;
+    }
+    nav {
+        gap: 15px;
+    }
+    .hero {
+        padding: 70px 15px;
+    }
+    section {
+        padding: 40px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <span data-en="Naya Patel Nagar, Konch, Jalaun, Uttar Pradesh"
+          data-hi="नया पटेल नगर, कोंच, जालौन, उत्तर प्रदेश">
+        Naya Patel Nagar, Konch, Jalaun, Uttar Pradesh
+    </span>
+
+    <button id="languageButton" onclick="changeLanguage()">
+        हिंदी
+    </button>
+</div>
+
+<header>
+    <div class="logo">CMS</div>
+    <div>
+        <h1 data-en="Chitransh Montessori School"
+            data-hi="चित्रांश मॉन्टेसरी स्कूल">
+            Chitransh Montessori School
+        </h1>
+
+        <p data-en="An English Medium School | Nursery to Class VIII"
+           data-hi="अंग्रेजी माध्यम विद्यालय | नर्सरी से कक्षा 8 तक">
+            An English Medium School | Nursery to Class VIII
+        </p>
+    </div>
+</header>
+
+<nav>
+    <a href="#home" data-en="Home" data-hi="मुख्य पृष्ठ">Home</a>
+    <a href="#about" data-en="About Us" data-hi="हमारे बारे में">About Us</a>
+    <a href="#academics" data-en="Academics" data-hi="शिक्षा">Academics</a>
+    <a href="#robotics" data-en="Robotics & AI" data-hi="रोबोटिक्स एवं एआई">Robotics & AI</a>
+    <a href="#management" data-en="Management" data-hi="प्रबंधन">Management</a>
+    <a href="#admission" data-en="Admissions" data-hi="प्रवेश">Admissions</a>
+    <a href="#gallery" data-en="Gallery" data-hi="गैलरी">Gallery</a>
+    <a href="#notices" data-en="Notices" data-hi="सूचनाएँ">Notices</a>
+    <a href="#contact" data-en="Contact Us" data-hi="संपर्क">Contact Us</a>
+    <a href="#erp" data-en="ERP Login" data-hi="ईआरपी लॉगिन">ERP Login</a>
+</nav>
+
+<div class="banner">
+    <span data-en="Admission Enquiries | Nursery to Class VIII"
+          data-hi="प्रवेश संबंधी जानकारी | नर्सरी से कक्षा 8 तक">
+        Admission Enquiries | Nursery to Class VIII
+    </span>
+</div>
+
+<div class="hero" id="home">
+
+    <strong class="gold"
+            data-en="WELCOME TO CHITRANSH MONTESSORI SCHOOL"
+            data-hi="चित्रांश मॉन्टेसरी स्कूल में आपका स्वागत है">
+        WELCOME TO CHITRANSH MONTESSORI SCHOOL
+    </strong>
+
+    <h2 data-en="Building Bright Futures"
+        data-hi="उज्ज्वल भविष्य का निर्माण">
+        Building Bright Futures
+    </h2>
+
+    <p data-en="Education • Discipline • Innovation • Excellence"
+       data-hi="शिक्षा • अनुशासन • नवाचार • उत्कृष्टता">
+        Education • Discipline • Innovation • Excellence
+    </p>
+
+    <a class="btn" href="#admission"
+       data-en="Admission Enquiry"
+       data-hi="प्रवेश संबंधी जानकारी">
+        Admission Enquiry
+    </a>
+
+</div>
+
+<section id="about" class="light">
+
+    <h2 data-en="About Our School"
+        data-hi="हमारे विद्यालय के बारे में">
+        About Our School
+    </h2>
+
+    <p class="center"
+       data-en="Chitransh Montessori School is dedicated to quality education, discipline, creativity and the overall development of every child. Our vision is to prepare students for a bright future through academic excellence, practical learning and modern technology."
+       data-hi="चित्रांश मॉन्टेसरी स्कूल गुणवत्तापूर्ण शिक्षा, अनुशासन, रचनात्मकता और प्रत्येक बच्चे के सर्वांगीण विकास के लिए समर्पित है। हमारा उद्देश्य शैक्षणिक उत्कृष्टता, व्यावहारिक शिक्षा और आधुनिक तकनीक के माध्यम से बच्चों को उज्ज्वल भविष्य के लिए तैयार करना है।">
+        Chitransh Montessori School is dedicated to quality education,
+        discipline, creativity and the overall development of every child.
+        Our vision is to prepare students for a bright future through
+        academic excellence, practical learning and modern technology.
+    </p>
+
+</section>
+
+<section id="academics">
+
+    <h2 data-en="Our Academic Programs"
+        data-hi="हमारे शैक्षणिक कार्यक्रम">
+        Our Academic Programs
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="symbol">🎨</div>
+            <h3 data-en="Pre-Primary Education"
+                data-hi="पूर्व प्राथमिक शिक्षा">
+                Pre-Primary Education
+            </h3>
+            <p data-en="Activity-based learning, creativity and early childhood development."
+               data-hi="गतिविधि आधारित शिक्षा, रचनात्मकता और बाल विकास।">
+                Activity-based learning, creativity and early childhood development.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">📚</div>
+            <h3 data-en="Primary Education"
+                data-hi="प्राथमिक शिक्षा">
+                Primary Education
+            </h3>
+            <p data-en="Classes I to V: Strong academic foundations and personality development."
+               data-hi="कक्षा 1 से 5: मजबूत शैक्षणिक आधार और व्यक्तित्व विकास।">
+                Classes I to V: Strong academic foundations and personality development.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🔬</div>
+            <h3 data-en="Middle School"
+                data-hi="उच्च प्राथमिक शिक्षा">
+                Middle School
+            </h3>
+            <p data-en="Classes VI to VIII: Scientific thinking, innovation and practical knowledge."
+               data-hi="कक्षा 6 से 8: वैज्ञानिक सोच, नवाचार और व्यावहारिक ज्ञान।">
+                Classes VI to VIII: Scientific thinking, innovation and practical knowledge.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="robotics" class="light">
+
+    <h2 data-en="Robotics, AI & Innovation"
+        data-hi="रोबोटिक्स, एआई और नवाचार">
+        Robotics, AI & Innovation
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="symbol">🤖</div>
+            <h3 data-en="Robotics Education"
+                data-hi="रोबोटिक्स शिक्षा">
+                Robotics Education
+            </h3>
+            <p data-en="Learning robotics through practical projects, robotic cars, sensors and automation."
+               data-hi="रोबोटिक कार, सेंसर, ऑटोमेशन और व्यावहारिक प्रोजेक्ट के माध्यम से रोबोटिक्स सीखना।">
+                Learning robotics through practical projects,
+                robotic cars, sensors and automation.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">💡</div>
+            <h3 data-en="Artificial Intelligence"
+                data-hi="कृत्रिम बुद्धिमत्ता">
+                Artificial Intelligence
+            </h3>
+            <p data-en="Introducing children to artificial intelligence and future technologies."
+               data-hi="बच्चों को कृत्रिम बुद्धिमत्ता और भविष्य की तकनीकों से परिचित कराना।">
+                Introducing children to artificial intelligence
+                and future technologies.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">💻</div>
+            <h3 data-en="Computer Education"
+                data-hi="कंप्यूटर शिक्षा">
+                Computer Education
+            </h3>
+            <p data-en="Developing computer knowledge, digital literacy and problem-solving skills."
+               data-hi="कंप्यूटर ज्ञान, डिजिटल साक्षरता और समस्या समाधान कौशल का विकास।">
+                Developing computer knowledge,
+                digital literacy and problem-solving skills.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">⚙️</div>
+            <h3 data-en="Science & Automation"
+                data-hi="विज्ञान एवं ऑटोमेशन">
+                Science & Automation
+            </h3>
+            <p data-en="Encouraging scientific curiosity through experiments and innovative projects."
+               data-hi="प्रयोगों और नवाचार आधारित प्रोजेक्ट के माध्यम से वैज्ञानिक जिज्ञासा को बढ़ावा देना।">
+                Encouraging scientific curiosity through
+                experiments and innovative projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="management">
+
+    <h2 data-en="Our Management"
+        data-hi="हमारा विद्यालय प्रबंधन">
+        Our Management
+    </h2>
+
+    <div class="cards">
+
+        <div class="card center">
+            <div class="symbol">👤</div>
+            <h3 data-en="Mr. Deepraj Nigam"
+                data-hi="श्री दीप राज निगम">
+                Mr. Deepraj Nigam
+            </h3>
+            <p data-en="Manager" data-hi="प्रबंधक">Manager</p>
+        </div>
+
+        <div class="card center">
+            <div class="symbol">👤</div>
+            <h3 data-en="Mrs. Shobhna Nigam"
+                data-hi="श्रीमती शोभना निगम">
+                Mrs. Shobhna Nigam
+            </h3>
+            <p data-en="Principal" data-hi="प्रधानाचार्या">Principal</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="admission" class="light center">
+
+    <h2 data-en="Admissions"
+        data-hi="प्रवेश प्रक्रिया">
+        Admissions
+    </h2>
+
+    <p data-en="Give your child a strong foundation for a successful future. Contact our school office for admission enquiries from Nursery to Class VIII."
+       data-hi="अपने बच्चे को सफल भविष्य के लिए मजबूत आधार दें। नर्सरी से कक्षा 8 तक प्रवेश संबंधी जानकारी के लिए विद्यालय कार्यालय से संपर्क करें।">
+        Give your child a strong foundation for a successful future.
+        Contact our school office for admission enquiries
+        from Nursery to Class VIII.
+    </p>
+
+    <a class="btn" href="#contact"
+       data-en="Contact School"
+       data-hi="विद्यालय से संपर्क करें">
+        Contact School
+    </a>
+
+</section>
+
+<section id="gallery">
+
+    <h2 data-en="School Gallery"
+        data-hi="विद्यालय की गैलरी">
+        School Gallery
+    </h2>
+
+    <div class="cards">
+
+        <div class="gallery-box">
+            <div>
+                <div class="symbol">🏫</div>
+                <h3 data-en="School Campus" data-hi="विद्यालय परिसर">
+                    School Campus
+                </h3>
+            </div>
+        </div>
+
+        <div class="gallery-box">
+            <div>
+                <div class="symbol">🤖</div>
+                <h3 data-en="Robotics Activities" data-hi="रोबोटिक्स गतिविधियाँ">
+                    Robotics Activities
+                </h3>
+            </div>
+        </div>
+
+        <div class="gallery-box">
+            <div>
+                <div class="symbol">🎭</div>
+                <h3 data-en="Cultural Programs" data-hi="सांस्कृतिक कार्यक्रम">
+                    Cultural Programs
+                </h3>
+            </div>
+        </div>
+
+        <div class="gallery-box">
+            <div>
+                <div class="symbol">🏆</div>
+                <h3 data-en="Student Achievements" data-hi="विद्यार्थियों की उपलब्धियाँ">
+                    Student Achievements
+                </h3>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="notices" class="light">
+
+    <h2 data-en="Notice Board"
+        data-hi="सूचना पट्ट">
+        Notice Board
+    </h2>
+
+    <div class="card center">
+        <p data-en="School announcements, holiday notices and upcoming events will be published here."
+           data-hi="विद्यालय की घोषणाएँ, अवकाश की सूचनाएँ और आगामी कार्यक्रम यहाँ प्रकाशित किए जाएंगे।">
+            School announcements, holiday notices and
+            upcoming events will be published here.
+        </p>
+    </div>
+
+</section>
+
+<section id="erp" class="center">
+
+    <h2 data-en="School ERP Portal"
+        data-hi="विद्यालय ईआरपी पोर्टल">
+        School ERP Portal
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="symbol">🛡️</div>
+            <h3 data-en="Admin Login" data-hi="एडमिन लॉगिन">Admin Login</h3>
+            <p data-en="Coming Soon" data-hi="जल्द उपलब्ध होगा">Coming Soon</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">👨‍🏫</div>
+            <h3 data-en="Teacher Login" data-hi="शिक्षक लॉगिन">Teacher Login</h3>
+            <p data-en="Coming Soon" data-hi="जल्द उपलब्ध होगा">Coming Soon</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🎓</div>
+            <h3 data-en="Student Login" data-hi="विद्यार्थी लॉगिन">Student Login</h3>
+            <p data-en="Coming Soon" data-hi="जल्द उपलब्ध होगा">Coming Soon</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">👪</div>
+            <h3 data-en="Parent Login" data-hi="अभिभावक लॉगिन">Parent Login</h3>
+            <p data-en="Coming Soon" data-hi="जल्द उपलब्ध होगा">Coming Soon</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact" class="contact center">
+
+    <h2 data-en="Contact Us" data-hi="संपर्क करें">
+        Contact Us
+    </h2>
+
+    <h3 data-en="Chitransh Montessori School"
+        data-hi="चित्रांश मॉन्टेसरी स्कूल">
+        Chitransh Montessori School
+    </h3>
+
+    <p data-en="Naya Patel Nagar, Konch, Jalaun, Uttar Pradesh, India"
+       data-hi="नया पटेल नगर, कोंच, जालौन, उत्तर प्रदेश, भारत">
+        Naya Patel Nagar, Konch, Jalaun, Uttar Pradesh, India
+    </p>
+
+    <a class="btn"
+       href="https://www.google.com/maps/search/?api=1&query=Chitransh+Montessori+School+Konch+Jalaun"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-en="Find Us on Google Maps"
+       data-hi="गूगल मैप पर देखें">
+        Find Us on Google Maps
+    </a>
+
+</section>
+
+<footer>
+    <p>
+        &copy; <span id="year"></span> Chitransh Montessori School
+    </p>
+
+    <p data-en="All Rights Reserved."
+       data-hi="सर्वाधिकार सुरक्षित।">
+        All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+
+let currentLanguage = "en";
+
+function changeLanguage() {
+
+    currentLanguage =
+        currentLanguage === "en" ? "hi" : "en";
+
+    document.documentElement.lang = currentLanguage;
+
+    document.querySelectorAll("[data-en][data-hi]")
+        .forEach(function(element) {
+
+            element.textContent =
+                element.getAttribute("data-" + currentLanguage);
+
+        });
+
+    document.getElementById("languageButton").textContent =
+        currentLanguage === "en" ? "हिंदी" : "English";
+
+    document.title = currentLanguage === "en"
+        ? "Chitransh Montessori School"
+        : "चित्रांश मॉन्टेसरी स्कूल";
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
